@@ -1,0 +1,19 @@
+# Entornos y secretos
+.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Visión por computadora (pesos y videos)
+*.pt
+*.onnx
+*.mp4
+*.avi
+
+# Sistema
+.DS_Store
+Thumbs.db
