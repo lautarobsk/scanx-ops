@@ -1,15 +1,19 @@
-import os
 from fastapi import FastAPI, HTTPException
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
+from app.database import Base, engine
+from app.routers import contractors, detections, vehicles
 
-DATABASE_URL = os.getenv("DATABASE_URL")
-engine = create_engine(DATABASE_URL)
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
-    title="ScanxOPS API",
+    title="Garita API",
     description="Sistema de control de accesos y flota para operaciones mineras",
-    version="0.1.0",
+    version="0.2.0",
 )
+
+app.include_router(contractors.router)
+app.include_router(vehicles.router)
+app.include_router(detections.router)
 
 
 @app.get("/health", tags=["Sistema"])
